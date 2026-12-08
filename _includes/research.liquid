@@ -29,6 +29,23 @@
                 <a class="research-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
               {% endfor %}
             </div>
+            {% if project.with %}
+              <div class="research-with">
+                Joint work with
+                {% for person in project.with -%}
+                  {%- if forloop.first == false -%}
+                    {%- if forloop.length > 2 %}, {% else %}  {% endif -%}
+                    {%- if forloop.last %}and {% endif -%}
+                  {%- endif -%}
+                  {%- if person.url -%}
+                    <a href="{{ person.url }}">{{ person.name }}</a>
+                  {%- else -%}
+                    {{ person.name }}
+                  {%- endif -%}
+                {%- endfor -%}
+                .
+              </div>
+            {% endif %}
             <p>{{ project.text }}</p>
           </div>
         </div>

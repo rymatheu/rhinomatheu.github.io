@@ -20,28 +20,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>
-  {% if site.title == 'blank' %}
-    {% capture title %}{{ author_name }}{% endcapture %}
-  {% else %}
-    {% capture title %}{{ site.title }}{% endcapture %}
-  {% endif %}
-  {% if page.url == '/blog/index.html' %}
+{% if site.title == 'blank' %}
+  {% capture title %}{{ author_name }}{% endcapture %}
+{% else %}
+  {% capture title %}{{ site.title }}{% endcapture %}
+{% endif %}
+{% comment %}
+  full_title is used for <title>, og:title and twitter:title. The home page uses site.home_title, and any page can
+  set `seo_title` in its front matter to get a more descriptive title than its (lowercase) navbar label.
+{% endcomment %}
+{% capture full_title %}
+  {%- if page.url == '/' and site.home_title -%}
+    {{ site.home_title }}
+  {%- elsif page.seo_title -%}
+    {{ page.seo_title }} | {{ title }}
+  {%- elsif page.url == '/blog/index.html' -%}
     {{ page.title }} | {{ title }}
-  {% elsif page.title != 'blank' and page.url != '/' %}
-    {% if page.title == null or page.title == '' %}
+  {%- elsif page.title != 'blank' and page.url != '/' -%}
+    {%- if page.title == null or page.title == '' -%}
       {{ page.date | date: '%Y' }} | {{ title }}
-    {% else %}
+    {%- else -%}
       {{ page.title }} | {{ title }}
-    {% endif %}
-  {% else %}
+    {%- endif -%}
+  {%- else -%}
     {{ title }}
-  {% endif %}
-</title>
+  {%- endif -%}
+{% endcapture %}
+{% assign full_title = full_title | strip %}
+{% comment %}
+  `seo_description` is only used here; `description` is also printed under the page heading by the page layout.
+{% endcomment %}
+{% capture meta_description %}{% if page.seo_description %}{{ page.seo_description }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
+{% assign meta_description = meta_description | strip_html | normalize_whitespace | strip %}
+{% capture page_absolute_url %}{{ page.url | replace: 'index.html', '' | absolute_url }}{% endcapture %}
+<title>{{ full_title | escape }}</title>
 <meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta name="description" content="{{ meta_description | escape }}">
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
+{% endif %}
+{% if page.noindex %}
+  <meta name="robots" content="noindex">
 {% endif %}
 
 {% assign is_blog_post = false %}
@@ -54,19 +73,23 @@
 {% if site.serve_og_meta %}
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
-  <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:type" content="{% if is_blog_post %}article{% elsif page.url == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:url" content="{{ page_absolute_url }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
   {% if page.og_image or site.og_image %}
     <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
+  {% if page.url == '/' %}
+    <meta property="profile:first_name" content="{{ site.first_name }}">
+    <meta property="profile:last_name" content="{{ site.last_name }}">
+  {% endif %}
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="twitter:title" content="{{ full_title | escape }}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
   {% endif %}
@@ -226,22 +249,83 @@
     {% endcase %}
   {% endfor %}
 
+  {% comment %}
+    One graph per page: the site, its owner (a Person, described once and referenced by @id), and the page itself.
+    The Person details come from `person:` in _config.yml.
+  {% endcomment %}
+  {% capture site_root %}{{ '/' | absolute_url }}{% endcapture %}
+  {% capture person_id %}{{ site_root }}#person{% endcapture %}
+  {% capture website_id %}{{ site_root }}#website{% endcapture %}
   <script type="application/ld+json">
     {
-        "author":
+      "@context": "https://schema.org",
+      "@graph": [
         {
-            "@type": "Person",
-            "name": "{{ author_name }}"
+          "@type": "WebSite",
+          "@id": {{ website_id | jsonify }},
+          "url": {{ site_root | jsonify }},
+          "name": {{ title | jsonify }},
+          "description": {{ site.description | strip_html | normalize_whitespace | strip | jsonify }},
+          "inLanguage": {{ site.lang | jsonify }},
+          "publisher": { "@id": {{ person_id | jsonify }} }
         },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% else if site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks | jsonify }},
-        {% endif %}
-        "name": "{{ author_name }}",
-        "@context": "https://schema.org"
+        {
+          "@type": "Person",
+          "@id": {{ person_id | jsonify }},
+          "name": {{ author_name | jsonify }},
+          "givenName": {{ site.first_name | jsonify }},
+          "familyName": {{ site.last_name | jsonify }},
+          "url": {{ site_root | jsonify }},
+          {% if site.person.image %}
+          "image": {{ site.person.image | absolute_url | jsonify }},
+          {% endif %}
+          {% if site.person.job_title %}
+          "jobTitle": {{ site.person.job_title | jsonify }},
+          {% endif %}
+          {% if site.person.affiliation %}
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": {{ site.person.affiliation | jsonify }}{% if site.person.affiliation_url %},
+            "url": {{ site.person.affiliation_url | jsonify }}{% endif %}
+          },
+          {% endif %}
+          {% if site.person.member_of %}
+          "memberOf": [
+            {% for org in site.person.member_of %}
+            { "@type": "ResearchOrganization", "name": {{ org.name | jsonify }}, "url": {{ org.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          {% endif %}
+          {% if site.person.knows_about %}
+          "knowsAbout": {{ site.person.knows_about | jsonify }},
+          {% endif %}
+          {% if site.person.colleagues %}
+          "colleague": [
+            {% for colleague in site.person.colleagues %}
+            { "@type": "Person", "name": {{ colleague.name | jsonify }}, "url": {{ colleague.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ],
+          {% endif %}
+          {% if sameaslinks != blank %}
+          "sameAs": {{ sameaslinks | jsonify }},
+          {% endif %}
+          "description": {{ site.description | strip_html | normalize_whitespace | strip | jsonify }}
+        },
+        {
+          "@type": "{% if is_blog_post %}BlogPosting{% elsif page.url == '/' %}ProfilePage{% else %}WebPage{% endif %}",
+          "@id": {{ page_absolute_url | append: '#webpage' | jsonify }},
+          "url": {{ page_absolute_url | jsonify }},
+          "name": {{ full_title | jsonify }},
+          "headline": {{ full_title | jsonify }},
+          "description": {{ meta_description | jsonify }},
+          "inLanguage": {{ site.lang | jsonify }},
+          "isPartOf": { "@id": {{ website_id | jsonify }} },
+          {% if page.url == '/' %}
+          "mainEntity": { "@id": {{ person_id | jsonify }} },
+          {% endif %}
+          "author": { "@id": {{ person_id | jsonify }} }
+        }
+      ]
     }
   </script>
 {% endif %}

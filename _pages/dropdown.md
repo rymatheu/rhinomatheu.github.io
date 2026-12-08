@@ -10,4 +10,5 @@ children:
   - title: divider
   - title: blog
     permalink: /blog/
+published: false # unused theme page; remove this line to bring it back
 ---

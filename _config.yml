@@ -4,15 +4,16 @@
 
 title: blank # the website title (if blank, full name will be used instead)
 first_name: Ryan
-middle_name: 
+middle_name:
 last_name: Matheu
 contact_note:
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Ryan Matheu is a Ph.D. student at the University of Maryland, College Park, working on ternary temporal logic,
+  differentiable ternary logic gate networks, and formal methods for the verification and control of autonomous systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: # add your own keywords or leave empty
+keywords: Ryan Matheu, ternary logic, ternary temporal logic, differentiable ternary logic gate networks, Kleene logic, signal temporal logic, temporal behavior trees, formal methods, control synthesis, runtime monitoring, autonomous systems, University of Maryland
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🎓 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -66,9 +67,46 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://ryanmatheu.com/assets/img/prof_pic.jpg # The site-wide (default for all links) Open Graph preview image
+
+# Used for the <title> of the home page and for the Schema.org Person markup (see _includes/metadata.liquid).
+home_title: "Ryan Matheu | Ternary Temporal Logic and Formal Methods for Autonomous Systems"
+person:
+  job_title: Ph.D. Student, Electrical & Computer Engineering
+  affiliation: University of Maryland, College Park
+  affiliation_url: https://umd.edu/
+  image: /assets/img/prof_pic.jpg
+  knows_about:
+    - Ternary logic
+    - Ternary temporal logic
+    - Kleene three-valued logic
+    - Differentiable ternary logic gate networks
+    - Signal temporal logic
+    - Temporal behavior trees
+    - Formal methods
+    - Control synthesis
+    - Runtime monitoring
+    - Model-based systems engineering
+  member_of:
+    - name: Systems Engineering and Integration Laboratory (SEIL)
+      url: https://seil-isr.github.io/
+    - name: EXACT Lab (EXplainable and Assured Control for AuTonomy)
+      url: https://exact.umd.edu/
+    - name: Belta Research Group
+      url: https://calinbelta.com/
+  colleagues:
+    - name: Sai Sandeep Damera
+      url: https://sdamera95.github.io/
+    - name: John S. Baras
+      url: https://johnbaras.com/
+    - name: Calin Belta
+      url: https://calinbelta.com/
+    - name: Aniruddh G. Puranic
+      url: https://aniruddh-puranic.info/
+    - name: Clinton Enwerem
+      url: https://clintonenwerem.com/
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -126,17 +164,12 @@ disqus_shortname: al-folio # put your disqus shortname
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-    categories: [external-posts]
-    tags: [medium]
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
-    categories: [external-posts]
-    tags: [google]
+# (The al-folio demo sources were removed: they published the theme's sample posts on this site.)
+# external_sources:
+#   - name: medium.com
+#     rss_url: https://medium.com/@your-username/feed
+#     categories: [external-posts]
+#     tags: [medium]
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -183,6 +216,13 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - AGENTS.md
+  - ANALYTICS.md
+  - CLAUDE.md
+  - QUICKSTART.md
+  - SEO.md
+  - TROUBLESHOOTING.md
+  - requirements.txt
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -359,7 +399,7 @@ enable_publication_thumbnails: true
 # These are the defaults
 external_links:
   enabled: true
-  rel: external nofollow noopener
+  rel: external noopener # no "nofollow": links to papers, code, and collaborators should count as endorsements
   target: _blank
   exclude:
 

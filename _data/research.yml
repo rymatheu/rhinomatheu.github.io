@@ -1,6 +1,7 @@
 # Research highlights shown on the about page (rendered by _includes/research.liquid).
 # `image` is relative to assets/img/. Set `diagram: true` for figures with a white
 # background so they get a light card in dark mode. Text fields may contain HTML.
+# `with` lists coauthors (name + optional url) and renders as "Joint work with A, B, and C."
 
 - theme: Ternary logic for autonomous systems
   intro: >
@@ -18,6 +19,13 @@
       links:
         - name: arXiv
           url: https://arxiv.org/abs/2610.04662
+      with:
+        - name: Sai Sandeep Damera
+          url: https://sdamera95.github.io/
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Calin Belta
+          url: https://calinbelta.com/
       text: >
         Smooth approximations of STL enable gradient-based control synthesis, but the interpretation of STL is
         binary, and a task that has not been completed by the end of a prediction horizon is assigned a verdict
@@ -35,6 +43,11 @@
       links:
         - name: arXiv
           url: https://arxiv.org/abs/2604.12092
+      with:
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Calin Belta
+          url: https://calinbelta.com/
       text: >
         This work formulates the qualitative semantics of ternary temporal logic over partial trajectories,
         where <em>Unknown</em> captures the case in which a partial trajectory has neither satisfied nor violated
@@ -44,6 +57,35 @@
         robot must navigate to the charger at C before proceeding to B when the battery is below 80%, and a
         multi-agent planning task (right).
 
+    - title: Differentiable Ternary Logic Gate Networks
+      venue: NeuS 2026 · CDC 2026 (to appear)
+      links:
+        - name: arXiv (training)
+          url: https://arxiv.org/abs/2603.00302
+        - name: arXiv (recurrent)
+          url: https://arxiv.org/abs/2605.24649
+        - name: code
+          url: https://github.com/sdamera95/DiffTernLGN
+        - name: project page
+          url: https://sdamera95.github.io/research/ternary-logic-gate-networks/
+      with:
+        - name: Sai Sandeep Damera
+          url: https://sdamera95.github.io/
+        - name: Aniruddh G. Puranic
+          url: https://aniruddh-puranic.info/
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Calin Belta
+          url: https://calinbelta.com/
+      text: >
+        Differentiable logic gate networks learn compact, interpretable logic circuits by gradient descent, but
+        existing variants are restricted to the 16 two-input Boolean gates. This work, led by Sai Sandeep Damera,
+        extends them to Kleene's ternary logic K<sub>3</sub>, where the 19,683 possible two-input gates make the
+        usual softmax-over-gates training intractable. Polynomial Surrogate Training represents each ternary
+        neuron as a polynomial with 9 learnable coefficients that hardens to a discrete ternary logic circuit, and
+        the <em>Unknown</em> output allows the network to abstain under uncertainty. A recurrent extension
+        (R-DTLGN) is applied to the online monitoring of STL specifications over partial trajectories.
+
     - title: "OMTBT: Online Monitoring of Temporal Behavior Trees with Applications to Closed-Loop Learning"
       venue: ECC 2025
       image: research/omtbt_pick_place.gif
@@ -51,6 +93,13 @@
       links:
         - name: paper
           url: https://doi.org/10.23919/ECC65951.2025.11187275
+      with:
+        - name: Aniruddh G. Puranic
+          url: https://aniruddh-puranic.info/
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Calin Belta
+          url: https://calinbelta.com/
       text: >
         This work proposes quantitative semantics for the online monitoring of temporal logic task
         specifications over partial executions, composed of an inner logic based on STL and an outer logic in
@@ -67,6 +116,13 @@
       links:
         - name: paper
           url: https://doi.org/10.1145/3716863.3718042
+      with:
+        - name: Aniruddh G. Puranic
+          url: https://aniruddh-puranic.info/
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Calin Belta
+          url: https://calinbelta.com/
       text: >
         This work presents a translation from hierarchical task specifications, evaluated over a balanced
         ternary logic, to Timed Automata (TA). The TA representation allows for the use of model checkers such as UPPAAL to check for
@@ -76,8 +132,8 @@
 - theme: Systems engineering for trusted autonomy
   intro: >
     Autonomous cyber-physical systems require systems engineering methodologies that span both model-based
-    design and data-driven ML/AI components. As part of a team in the Systems Engineering and Integration Lab
-    (SEIL), I contribute to open-source tools that integrate formal verification into the systems engineering
+    design and data-driven ML/AI components. As part of a team in the
+    <a href="https://seil-isr.github.io/">Systems Engineering and Integration Laboratory (SEIL)</a>, I contribute to open-source tools that integrate formal verification into the systems engineering
     lifecycle.
   projects:
     - title: "IDDMBSE: Integrating Data-Driven and Model-Based Systems Engineering for Trusted Autonomous Cyber-Physical Systems"
@@ -89,6 +145,16 @@
           url: https://arxiv.org/abs/2606.06727
         - name: code
           url: https://github.com/SEIL-ISR/IDDMBSE
+        - name: project page
+          url: https://seil-isr.github.io/projects/iddmbse/
+      with:
+        - name: John S. Baras
+          url: https://johnbaras.com/
+        - name: Sai Sandeep Damera
+          url: https://sdamera95.github.io/
+        - name: Clinton Enwerem
+          url: https://clintonenwerem.com/
+        - name: Praveen Kumar
       text: >
         IDDMBSE is a collaborative effort in SEIL that extends the model-based systems engineering V-process with
         a data-driven loop at every step. The methodology is realized as an open-source tool chain spanning

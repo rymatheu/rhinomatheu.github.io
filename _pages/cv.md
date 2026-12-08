@@ -4,6 +4,8 @@ permalink: /cv/
 title: cv
 nav: true
 nav_order: 5
+seo_title: Curriculum Vitae
+seo_description: Curriculum vitae of Ryan Matheu, Ph.D. student in Electrical & Computer Engineering at the University of Maryland, College Park.
 ---
 
 <div class="cv-pdf">

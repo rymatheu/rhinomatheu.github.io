@@ -6,6 +6,7 @@ description: Course materials, schedules, and resources for classes taught.
 nav: false
 nav_order: 6
 calendar: true
+published: false # unused theme page; remove this line to bring it back
 ---
 
 This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
