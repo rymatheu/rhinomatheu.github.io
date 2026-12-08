@@ -275,6 +275,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Google Search Console ownership file: must be served unchanged, and is not a page to index.
+  - scope:
+      path: "google64b53911899e6bbc.html"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -285,7 +290,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "google*.html"]
 
 # -----------------------------------------------------------------------------
 # Terser
