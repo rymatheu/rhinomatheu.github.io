@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: Ryan Matheu, ternary logic, ternary temporal logic, differentiable ternary logic gate networks, Kleene logic, signal temporal logic, temporal behavior trees, formal methods, control synthesis, runtime monitoring, autonomous systems, University of Maryland
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: 🎓 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: favicon.png # image in /assets/img/. A real file (not an emoji) is needed for Google to show an icon in search results; /favicon.ico is the same image.
 
 url: https://ryanmatheu.com # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
